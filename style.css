@@ -1,32 +1,35 @@
+/* Base (mobile par défaut) */
 body {
   font-family: 'Domine', serif;
   background-color: #FAFBF7;
 }
 
+/* Navbar */
 .navbar {
   background-color: transparent !important;
-  z-index: 2; /* La navbar va passer au-dessus de l'image */
+  z-index: 2;
   position: absolute;
   top: 0;
   width: 100%;
 }
 
-.nav-link{
-  color: white !important;
+.nav-link {
+  color: white;
 }
 
 .navbar-toggler {
-    border-color: white;
+  border-color: white;
 }
 
-/*Menu  burger en blanc*/
+/* Menu burger blanc */
 .navbar-toggler-icon {
-    filter: invert(1); 
+  filter: invert(1); 
 }
 
+/* Hero section */
 .hero-section {
-  padding-top: 100px; 
-  min-height: 100vh;
+  padding-top: 80px; 
+  min-height: 70vh;
   background-image: url('images/bgAccueil.png');
   background-size: cover;
   background-position: center;
@@ -36,46 +39,55 @@ body {
 }
 
 .hero-section::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-text {
-    position: relative; 
-    z-index: 1;
+  position: relative; 
+  z-index: 1;
 }
 
-/*Barre de recherche dans l'entête*/
+.hero-text h1 {
+  font-size: 2rem; 
+}
+
+.hero-text p {
+  font-size: 1rem;
+}
+
+/* Barre de recherche dans l'entête */
 .search-container {
-    position: relative;
+  position: relative;
 }
 
 .search-input {
-    width: 35%;
-    max-width: 400px;
-    min-width: 200px;
-    border-radius: 30px;
-    padding-left: 35px;
-    border: none;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 80%; 
+  max-width: 400px;
+  min-width: 200px;
+  border-radius: 30px;
+  padding-left: 35px;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
+/* Titres */
 h2 {
-  color:#970747;
+  color:#8F0A38;
   font-weight: bold;
 }
 
-/*Cartes des catégories*/
+/* Cartes catégories */
 .card {
   padding: 1.5em .5em .5em;
   text-align: center;
   border-radius: 2em;
   box-shadow: 0 5px 10px rgba(0, 0, 0, .2);
-  aspect-ratio: 1 / 1 ;
+  aspect-ratio: 1 / 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -85,23 +97,45 @@ h2 {
   object-fit: cover;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1 ;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   margin: 0 auto;
   box-shadow: 0 0 10px rgba(0, 0, 0, .2);
 }
 
-/*Responsive pour les petits écrans*/
-@media (max-width: 768px) {
+.card:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
 
+/* Footer */
+footer {
+  background-color: #8F0A38;
+  color: white;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Styles pour les écrans ≥ 768px */
+@media (min-width: 768px) {
   .hero-section {
-    min-height: 70vh;
-    background-size: cover;
+    padding-top: 100px;
+    min-height: 100vh; 
   }
+
   .hero-text h1 {
-      font-size: 2rem;
+    font-size: 3rem;
   }
+
   .hero-text p {
-    font-size: 1rem;
+    font-size: 1.25rem;
   }
+
+  .search-input {
+    width: 35%;
+  }
+
 }
