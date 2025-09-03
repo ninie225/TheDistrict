@@ -1,141 +1,180 @@
-/* Base (mobile par défaut) */
-body {
-  font-family: 'Domine', serif;
+body {  
+  font-family: 'Domine', serif;  
   background-color: #FAFBF7;
 }
 
 /* Navbar */
-.navbar {
-  background-color: transparent !important;
-  z-index: 2;
-  position: absolute;
-  top: 0;
+.navbar {  
+  background-color: transparent !important;  
+  z-index: 2;  
+  position: absolute;  
+  top: 0;  
   width: 100%;
 }
 
-.nav-link {
+.nav-link {  
   color: white;
 }
 
-.navbar-toggler {
+.navbar-toggler {  
   border-color: white;
 }
 
 /* Menu burger blanc */
-.navbar-toggler-icon {
+.navbar-toggler-icon {  
   filter: invert(1); 
 }
 
 /* Hero section */
-.hero-section {
-  padding-top: 80px; 
-  min-height: 70vh;
-  background-image: url('images/bgAccueil.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
+.hero-section {  
+  padding-top: 80px;   
+  min-height: 70vh;  
+  background-image: url('images/bgAccueil.png');  background-size: cover;  
+  background-position: center;  
+  background-repeat: no-repeat;  
+  position: relative;  
   color: white;
 }
 
-.hero-section::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-text {
-  position: relative; 
+.hero-text {  
+  position: relative;   
   z-index: 1;
 }
 
-.hero-text h1 {
+.hero-text h1 {  
   font-size: 2rem; 
 }
 
-.hero-text p {
+.hero-text p {  
   font-size: 1rem;
 }
 
 /* Barre de recherche dans l'entête */
-.search-container {
-  position: relative;
-}
-
-.search-input {
-  width: 80%; 
-  max-width: 400px;
-  min-width: 200px;
-  border-radius: 30px;
-  padding-left: 35px;
-  border: none;
+.search-input {  
+  width: 80%;   
+  max-width: 400px;  
+  min-width: 200px;  
+  border-radius: 30px;  
+  padding-left: 35px;  
+  border: none;  
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Titres */
-h2 {
-  color:#8F0A38;
+h2 {  
+  color:#8F0A38;  
   font-weight: bold;
 }
 
 /* Cartes catégories */
-.card {
-  padding: 1.5em .5em .5em;
-  text-align: center;
-  border-radius: 2em;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, .2);
-  aspect-ratio: 1 / 1;
-  display: flex;
-  flex-direction: column;
+.card {  
+  padding: 1.5em .5em .5em;  
+  text-align: center;  
+  border-radius: 2em;  
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .2);  aspect-ratio: 1 / 1;  
+  display: flex;  
+  flex-direction: column;  
   justify-content: center;
 }
 
-.card-img-top {
-  object-fit: cover;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  margin: 0 auto;
+.card-img-top {  
+  object-fit: cover;  
+  width: 100%;  
+  height: auto;  
+  aspect-ratio: 1 / 1;  
+  border-radius: 50%;  
+  margin: 0 auto;  
   box-shadow: 0 0 10px rgba(0, 0, 0, .2);
 }
 
-.card:hover {
-  transform: scale(1.02);
+.card:hover {  
+  transform: scale(1.02);  
   transition: transform 0.3s ease;
+}
+  
+/*Boutons catégories*/
+.buttons button {  
+  color:#8F0A38;  
+  border: none;
+}
+
+.buttons button.active{  
+  color: white;  
+  background-color: #8F0A38;  
+  border-radius: 30px;  
+  box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+}
+
+/* Cards des plats */
+.cardDishes {    
+  display: flex;    
+  flex-direction: column;    
+  gap: 1.5rem;
+}
+
+.cardDishes .card {    
+  display: none;     
+  min-height: 150px
+}
+
+.cardDishes .card-body {    
+  text-align: left;
+}
+
+.cardDishes img {  
+  object-fit: cover;  
+  object-position: center;  
+  width: 100%;  
+  height: 100%;  
+  aspect-ratio: 1 / 1;  
+  border-radius: 50%;  
+  margin: 0 auto;  
+  box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+}
+
+/* Seules les cards "asiatique" sont visibles au chargement */
+.cardDishes .card[data-category="asiatique"] {          
+  display: block; 
 }
 
 /* Footer */
-footer {
-  background-color: #8F0A38;
+footer {  
+  background-color: #8F0A38;  
   color: white;
 }
 
-footer a {
-  color: white;
+footer a {  
+  color: white;  
   text-decoration: none;
 }
 
 /* Styles pour les écrans ≥ 768px */
-@media (min-width: 768px) {
-  .hero-section {
-    padding-top: 100px;
-    min-height: 100vh; 
+@media (min-width: 768px) {  
+  .hero-section {    
+    padding-top: 100px;    
+    min-height: 100vh;   
+  }  
+  
+  .hero-text h1 {    
+    font-size: 3rem;  
+  }  
+  
+  .hero-text p {    
+    font-size: 1.25rem;  
+  }  
+  
+  .search-input {    
+    width: 35%;  
+  }  
+  
+  .cardDishes {        
+    display: grid;        
+    grid-template-columns: repeat(2, 1fr);        
+    gap: 1rem;         
+    align-items: flex-start;  
+  }  
+  
+  .cardDishes .card {    
+    margin-bottom: 1rem;   
   }
-
-  .hero-text h1 {
-    font-size: 3rem;
-  }
-
-  .hero-text p {
-    font-size: 1.25rem;
-  }
-
-  .search-input {
-    width: 35%;
-  }
-
 }
